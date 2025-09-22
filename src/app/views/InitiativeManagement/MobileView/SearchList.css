@@ -1,0 +1,32 @@
+/* Add this to your CSS file or styled component */
+input[type="date"] {
+  position: relative;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+  color: transparent;
+  background: transparent;
+}
+
+/* Show custom icon on mobile */
+@media (max-width: 768px) {
+  .date-input-container {
+    position: relative;
+  }
+  
+  .date-input-container::after {
+    content: "📅";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}

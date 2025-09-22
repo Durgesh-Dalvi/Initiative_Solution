@@ -1,0 +1,35 @@
+a,
+p,
+span,
+div {
+  font-size: 12px;
+}
+p,
+div {
+  font-size: 12px;
+  font-weight: 200;
+}
+hr {
+  margin: 0.5rem 0; }
+
+  .MuiBox-root {scrollbar-width: thin;}
+  .CardViewIniImg{
+    border-radius: 50%;
+  }
+  .MuiPaper-root{
+    scrollbar-width: thin;
+  }
+  
+/* CSS Added By Madhuri.K On 18-4-2025 */
+  .custom-nav-tabs .nav {
+    --bs-nav-link-padding-x: 0.6rem;
+    --bs-nav-link-padding-y: 0.6rem;
+  }
+  
+  .custom-nav-tabs .nav-tabs .nav-link {
+    padding: 10.5px;
+  }
+
+  .Toastify__toast-container {
+  z-index: 2000000 !important;
+  }

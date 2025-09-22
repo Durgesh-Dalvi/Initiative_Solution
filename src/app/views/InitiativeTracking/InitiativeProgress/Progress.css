@@ -1,0 +1,137 @@
+.progress-title { 
+    cursor: pointer;
+    text-decoration: underline;
+}
+.progress-title:hover {
+    color: #17c4e7;
+}
+.project-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+}
+.note-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-bottom: 0.75em;
+  /* gap: 15px; */
+}
+
+.note-title {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 24px;
+}
+.note-icon {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+    margin: 0.25em 0.75em;
+}
+.note-content {
+  display: flex;
+  flex-direction: column;
+  /* gap: 8px; */
+}
+
+.note-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+  line-height: 1.5;
+  margin: 0 !important;
+  height: 24px; 
+  min-height: 24px;
+}
+.note-text {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.color-circle {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  display: inline-block;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.table-container {
+    margin: 0 0.75em;
+    /* width: 90%; */
+    background-color: #f9f9f9;
+    /* padding: 20px; */
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  
+  .table-container table {
+    background-color: #ffffff;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+  }
+  
+  .table-container th {
+    /* background-color: #ea1010; */
+    font-weight: bold;
+    text-align: left;
+    padding: 10px;
+    /* border-bottom: 2px solid #e0e0e0; */
+  }
+  
+  .table-container td {
+    background-color: #f8f8f8;
+    /* padding: 13px; */
+    vertical-align: middle;
+  }
+  
+  .row-header {
+    background-color: #dddddd;
+    /* font-weight: bold; */
+    width: 200px;
+  }
+  
+  .unit {
+    margin-left: 5px;
+    color: #666;
+  }
+  .cress-value-row {
+    display: flex;
+  }
+  .cress-value {
+    display: flex;
+    width: 75%;
+  }
+  .cress-value-input {
+    font-size: 0.75rem;
+  }
+  .cress-value-unit {
+    /* display: flex; */
+    align-content: center;
+    width: 25%;
+  }
+  .cress-value-comment {
+    display: flex;
+    /* width: 75%; */
+  }
+  .mandatory {
+    color: red;
+  }
+  .mandatory-text {
+    display: flex;
+    justify-content: end;
+    margin-right: 0.75rem;
+  }
+.MuiTypography-root.note-item {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}

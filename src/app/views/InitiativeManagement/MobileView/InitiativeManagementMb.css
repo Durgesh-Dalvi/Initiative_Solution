@@ -1,0 +1,15 @@
+ .init_filtersList li {
+    overflow: hidden;
+  }
+
+  /* Only 320px specific adjustments to match 375px view */
+  @media (max-width: 320px) {
+    .init_filtersList {
+      gap: 5px !important;
+    }
+    
+    .init_filtersList li {
+      min-width: 80px !important;
+      flex: 0 0 auto !important;
+    }
+  }

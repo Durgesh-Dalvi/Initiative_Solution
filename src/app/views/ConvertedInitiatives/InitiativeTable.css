@@ -1,0 +1,113 @@
+.icon-button-container {
+  display: inline-block;
+  margin: 0 5px;
+}
+/* Added by Gauri to remove horizontal scroll and reduce font size */
+.ms-DetailsList{
+  overflow-x: hidden;
+}
+.ms-List .MuiIconButton-root {
+  padding: 2px; /* Adjust padding to make icons smaller */
+}
+.ms-List .MuiSvgIcon-root {
+  font-size: 18px; /* Adjust font size to make icons smaller */
+}
+.ms-List .MuiSvgIcon-root {
+  font-size: 17px; /* Adjust font size to make icons smaller */
+}
+/* CSS Added By Madhuri.K on 19-05-2025 */
+.ms-DetailsHeader-cellName{
+  font-weight: 400;
+  font-size: 13px;
+}
+.ms-DetailsHeader-cell {
+  padding: 3px 5px !important; /* tighter header */
+  font-size: 12px;
+}
+.ms-DetailsRow {
+  min-height: 32px !important;
+}
+.ms-DetailsRow-cell{
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+.ms-List-surface{
+  font-family: Roboto, Helvetica, Arial, sans-serif !important;
+}
+.root-145:hover {
+  background: rgb(243, 242, 241);
+  color: black;
+}
+
+p, div {
+  font-size: 13px;
+  font-weight: 400;
+
+}
+
+
+/* === Modern Table Styling Enhancements === */
+
+.ms-DetailsList {
+  border: 0.5px solid #e5e7eb; 
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background-color: white;
+}
+
+.ms-DetailsHeader {
+  /* background-color: #f3f4f6 !important; */
+  border-bottom: 1px solid #e5e7eb;
+  padding-top: 1px !important;
+}
+
+.ms-DetailsHeader-cell {
+  font-weight: 600;
+  font-size: 13px;
+  color: #1f2937;
+}
+
+/* .ms-List-cell {
+  padding: 6px 12px !important;
+  border-bottom: 1px solid #f3f4f6;
+} */
+.ms-List-cell {
+  padding: 4px 4px !important;  /* reduced padding */
+  /* border-bottom: 1px solid #f3f4f6; */
+  font-size: 13px;
+}
+
+.fluent-table-row:hover {
+  background-color: #f9fafb !important;
+  transition: background 0.2s ease-in-out;
+}
+
+/* Icon styling for action buttons */
+.icon-button {
+  /* background-color: #f1f5f9; */
+  border-radius: 6px;
+  padding: 4px;
+  transition: background 0.2s;
+}
+
+/* .icon-button:hover {
+  background-color: #e2e8f0;
+} */
+.ms-List-surface {
+  line-height: 1.4;
+}
+.Pagin_lg{
+  color: #4b65d7;
+    background-color: #ccdfff85;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border: 0.1px solid #ccdfff;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 12.5px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+/* End of Added by Gauri to remove horizontal scroll and reduce font size */

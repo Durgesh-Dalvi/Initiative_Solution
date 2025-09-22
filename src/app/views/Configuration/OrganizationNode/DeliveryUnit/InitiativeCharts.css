@@ -1,0 +1,54 @@
+.progress_grid1 .progress-bar {
+  background-color: #28a745; /* Green */
+}
+
+.progress_grid2 .progress-bar {
+  background-color: #17a2b8; /* Blue */
+}
+
+.progress_grid3 .progress-bar {
+  background-color: #ffc107; /* Yellow */
+}
+
+.progress_grid4 .progress-bar {
+  background-color: #dc3545; /* Red */
+}
+
+.progress_grid5 .progress-bar {
+  background-color: #6f42c1; /* Purple */
+}
+/* CSS Added By Madhuri.K on 19-05-2025 */
+.custom-highlight-card:hover{
+  box-shadow: rgb(151 152 152 / 60%) 0px 4px 12px !important;
+  transform: scale(1.02) !important;
+}
+.txt_card1{
+  color: #7008d6;
+}
+
+.graphSection {
+  border-radius: 10px;
+}
+
+.custom-highlight-card {
+  border-radius: 20px !important;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important;
+  /* background: linear-gradient(135deg, #f3f4f6, #ffffff); */
+}
+
+.custom-highlight-card:hover {
+  box-shadow: rgba(63, 145, 231, 0.6) 0px 4px 12px !important;
+  transform: scale(1.02) !important;
+}
+.custom-progress .progress-bar {
+  background-color: #febb50cf !important; /* or use progressColor dynamically */
+}
+.skyTxt{
+  color: #ee9a24;
+}
+.text_card2{
+  color: #ff7e00;
+}
+.text_card3{
+  color: #dc357d;
+}

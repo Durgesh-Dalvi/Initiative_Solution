@@ -1,0 +1,105 @@
+/* Enhanced sidebar styles */
+.sidebar-icon {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+/* Pro sidebar customizations */
+.pro-sidebar {
+  height: 100% !important;
+  background-color: rgba(241, 241, 241, 255) !important;
+}
+
+.pro-sidebar .pro-menu {
+  background-color: transparent !important;
+}
+
+.pro-sidebar .pro-menu .pro-menu-item {
+  background-color: transparent !important;
+  transition: background-color 0.3s ease !important;
+}
+
+.pro-sidebar .pro-menu .pro-menu-item:hover {
+  /* background-color: rgba(0, 0, 0, 0.05) !important; */
+}
+
+.pro-sidebar .pro-menu .pro-menu-item.active {
+  background-color: lightgray !important;
+}
+
+.pro-sidebar .pro-menu .pro-menu-item .pro-icon-wrapper {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+.pro-sidebar .pro-menu .pro-menu-item .pro-item-content {
+  color: black !important;
+  font-size: 14px !important;
+}
+
+/* Search input styles */
+.search-input {
+  margin: 1rem;
+  padding: 0.5rem;
+  width: calc(100% - 2rem);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  background-color: white;
+}
+
+.search-input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* Compact mode styles */
+.pro-sidebar.collapsed .search-input {
+  display: none;
+}
+
+/* Scrollbar styles */
+.ps__rail-y {
+  background-color: transparent !important;
+}
+
+.ps__thumb-y {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .pro-sidebar {
+    width: 70vw !important;
+  }
+}
+
+/* Animation for sidebar transitions */
+.pro-sidebar {
+  transition: all 0.3s ease !important;
+}
+
+.pro-sidebar .pro-menu .pro-menu-item {
+  margin-bottom: 2px;
+  border-radius: 4px;
+  margin-left: 8px;
+  margin-right: 8px;
+}
+
+/* Icon alignment */
+.pro-sidebar .pro-menu .pro-menu-item .pro-icon-wrapper {
+  margin-right: 4px !important;
+}
+
+/* Text overflow handling */
+.pro-sidebar .pro-menu .pro-menu-item .pro-item-content {
+  /* overflow: hidden; */
+  /* text-overflow: ellipsis; */
+  white-space: nowrap;
+}
+
+.pro-sidebar .pro-menu .pro-menu-item > .pro-inner-item {
+  padding: 8px 10px 0px 7px;
+}

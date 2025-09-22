@@ -1,0 +1,141 @@
+/* InitiativesTable.css */
+
+.table-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.initiatives-table {
+    background-color: #ffffff;
+    border-collapse: separate;
+    width: 100%;
+    /* margin-bottom: 30px; */
+    /* border-radius: 12px; */
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    border-spacing: 0;
+}
+
+.initiatives-table th, .initiatives-table td {
+    /* padding: 12px 15px; */
+    /* text-align: center; */
+    vertical-align: middle;
+    border: 1px solid #ddd;
+}
+
+.initiatives-table thead th {
+    background-color: #f7f6f6;;
+    font-weight: bold;
+    color: #333;
+    /* border-bottom: 2px solid #ccc;    */
+}
+
+.category-header {
+    /* background-color: #d6e4ff; */
+    font-weight: bold;
+    color: #333;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    margin-top: 20px;
+}
+
+.category-header > td {
+    background-color: #e7e7e7e8;
+    text-align: left;
+}
+
+.data-row td {
+    background-color: #f8f8f8;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+
+.subtotal-row {
+    background-color: #f0f4ff;
+    font-weight: bold;
+    color: #000;
+    border-top: 2px solid #ddd;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.final-total-row {
+    background-color: #eef7ff;
+    font-weight: bold;
+    color: #000;
+    border-top: 3px solid #333;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.button-link {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.button-link:hover {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+.grouped-data {
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.grouped-data-title {
+    background-color: #d6e4ff;
+    font-weight: bold;
+    color: #333;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.grouped-data-content {
+    background-color: #f9fbfd;
+    padding: 15px;
+}
+
+.idea-title { 
+    cursor: pointer;
+}
+.idea-title:hover {
+    color: #17c4e7;
+}
+.circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+}
+.rating-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+}
+.stage1 {
+    background-color: #81cf09;
+}
+
+.stage2 {
+    background-color: #f5c330;
+}
+ 
+.stage3 {
+    background-color: #f55c30;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}

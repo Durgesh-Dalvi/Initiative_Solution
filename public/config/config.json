@@ -1,0 +1,13 @@
+{
+  "REACT_APP_BASEURL_ACCESS_CONTROL1": "https://equilibrium-baptist-eliminate-gets.trycloudflare.com/Initiative_Dev_API", 
+  "REACT_APP_REDIRECT_URI": "https://localhost:3000/loadingPage",  
+  "CLIENT_LOGO": "/assets/img/login.svg",
+  "REACT_APP_SHOW_PROVIDER_LOGIN": false,
+  "clientId":"de2da8f7-0b6a-4fe4-8aa0-b49764b201a5",
+  "tenantId":"de77ee43-8ceb-489c-9e8a-024f2c4e1a62",
+ "authority": "https://login.microsoftonline.com/de77ee43-8ceb-489c-9e8a-024f2c4e1a62",
+ "scopes": ["api://de2da8f7-0b6a-4fe4-8aa0-b49764b201a5/access_as_user"],
+ "_comment_MAX_FILE_UPLOAD_SIZE_MB": "Maximum file upload size in MB",
+ "MAX_FILE_UPLOAD_SIZE_MB": 20 
+}
+ 

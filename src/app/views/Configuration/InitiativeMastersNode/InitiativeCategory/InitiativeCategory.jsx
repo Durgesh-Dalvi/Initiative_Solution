@@ -1,0 +1,527 @@
+import React, { useEffect, useState } from 'react';
+import ConfigCrudTable from 'app/hooks/CRUD/ConfigCrudTable';
+import config from './InitiativeCategoryConfig';
+import AxiosInstance1 from 'app/hooks/AxiosInstance/AxiosInstance1';
+import { Box, IconButton, Typography, Tooltip } from "@mui/material";
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import DrawerForm from 'app/hooks/CRUD/DrawerForm';
+import { PrimaryButton } from "@fluentui/react";
+import { Dropdown } from "@fluentui/react";
+import InitiativeMaster_History from "app/hooks/CRUD/InitiativeMaster_History";
+import ConfigSearchAdvanceForm from "app/hooks/CRUD/ConfigSearchAdvanceForm";
+import { toast } from 'react-toastify';
+import CloseIcon from "@mui/icons-material/Close";
+import SearchIcon from "../../../../../assets/img/serachlist-icn.svg";
+import SearchRedIcon from "../../../../../assets/img/searchlist-red-icn.svg";
+import EmojiObjectsOutlinedIcon from '@mui/icons-material/EmojiObjectsOutlined';
+import { Dialog, DialogFooter, DialogType } from "@fluentui/react";
+// Added by Madhuri.K for Role Access on 02 Sep 2025
+import useGetViewOptions from "app/hooks/useGetViewOptions";
+import tagMappings from "app/TagNames/tag";
+const InitiativeCategory = () => {
+  const [currentPage, setCurrentPage] = useState(1); 
+  const [activeFilter, setActiveFilter] = useState("");
+  const [percentageOptions, setPercentageOptions] = useState([]);
+  const [data, setData] = useState([]);
+  const [pagination, setPagination] = useState({ totalRecords: 0, totalPages: 1, pageSize: 5 });
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedRow, setSelectedRow] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [nextOrderNumber, setNextOrderNumber] = useState(0);
+  const userdata = JSON.parse(sessionStorage.getItem("user"));
+  const userID = userdata?.employeeId;
+  const [showSearchForm, setShowSearchForm] = useState(false);
+  const [searchFilters, setSearchFilters] = useState({});
+  const [approvePercentage, setApprovePercentage] = useState(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState(null);
+  const [show, setShow] = useState(true);
+  // Added by Madhuri.K for Role Access on 02 Sep 2025
+  const tagId = tagMappings["Initiative Category"];
+  const { getViewOptions } = useGetViewOptions(tagId?.toString() ?? "");
+  const detailsViewPermission = getViewOptions && getViewOptions[0] ? getViewOptions[0] : {};
+  const { a: canAdd, e: canEdit, d: canDelete, v: canView } = detailsViewPermission;
+  const hasAnyPermission = canAdd || canEdit || canDelete || canView;
+  const handleToggleNote = () => {
+    setShow(!show);
+  }
+  const hasActiveFilters = () => {
+    return Object.keys(searchFilters).some(key => {
+      const value = searchFilters[key];
+      return value !== null && value !== undefined && value !== '';
+    });
+  };
+
+  const handlePreviousPage = () => {
+    const newPage = Math.max(currentPage - 1, 1);
+    setCurrentPage(newPage);
+    loadInitiativeCategory(newPage, { ...searchFilters, topActive: activeFilter });
+  };
+
+  const handleNextPage = () => {
+    const newPage = currentPage + 1;
+    setCurrentPage(newPage);
+    loadInitiativeCategory(newPage, { ...searchFilters, topActive: activeFilter });
+  };
+
+  const handleEdit = (row) => {
+    // ✅ Match approvePercentage with dropdown key
+    const matchedOption = percentageOptions.find(
+      opt => String(opt.key) === String(row.approvePercentage)
+    );
+
+    setSelectedRow({
+      ...row,
+      requestTypeID: row.requestTypeID,
+      requestType: row.requestType,
+      isActive: row.isActive, // Keep as boolean for form handling
+    });
+
+    setDrawerOpen(true);
+  };
+
+  const loadInitiativeCategory = async (page = currentPage, filters = searchFilters) => {
+    try {
+      const userdata = JSON.parse(sessionStorage.getItem("user"));
+      const userName = userdata?.userName || "unknown";
+
+      const params = { PageNumber: page, UserName: userName, ...filters };
+      if (filters.isActive) params.IsActive = filters.isActive;
+      if (filters.topActive) params.IsActive = filters.topActive; // top filter takes priority
+      const res = await AxiosInstance1.get(config.api.list, { params });
+  
+      const RequestTypeDefinitions = res.data?.data || [];
+      const mapped = RequestTypeDefinitions.map(item => {
+        const matchedOption = percentageOptions.find(
+          opt => String(opt.key) === String(item.approvePercentage)
+        );
+        
+        return {
+          ...item,
+          orderNumber: item.orderNumber,
+          requestType: item.requestType,
+          isActive: item.isActive, // Keep as boolean for table rendering
+          action: (
+            <>
+            {/* {canEdit && ( */}
+              <Tooltip title="Edit">
+                <IconButton size="small" onClick={() => handleEdit(item)}>
+                  <EditIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            {/* )} */}
+            {canDelete && (
+              <Tooltip title="Delete">
+                <IconButton size="small" onClick={() => handleDelete(item)}>
+                  <DeleteIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            )}
+            </>
+          ),
+        };
+      });
+      
+      setData(mapped);
+
+      const pageInfo = res.data?.paginationEntities?.[0] || {};
+      setPagination({
+        totalRecords: pageInfo.totalRecords || 0,
+        totalPages: pageInfo.totalPages || 1,
+        pageSize: pageInfo.pageSize || 5
+      });
+
+      // ✅ Fix orderNumberEntity handling (auto-increment for Add view)
+      const orderNumberEntity = res.data?.orderNumberEntity?.[0]; 
+      if (orderNumberEntity && orderNumberEntity.orderNumber !== undefined) {
+        setNextOrderNumber(orderNumberEntity.orderNumber + 1);
+      }
+
+    } catch (error) {
+      console.error("Error loading priorities", error);
+      setData([]);
+    }
+  };
+  const handleDelete = (row) => {
+    setItemToDelete(row);
+    setShowDeleteModal(true);
+  };
+
+  // const confirmDelete = async () => {
+  //   if (!itemToDelete) return;
+  //   setLoading(true);
+  //   const userdata = JSON.parse(sessionStorage.getItem("user"));
+  //   const userName = userdata?.userName || "Admin";
+    
+  //   try {
+  //     const params = {
+  //       RequestTypeID: itemToDelete.requestTypeID,
+  //       UserName: userName,
+  //     };
+      
+  //     const response = await AxiosInstance1.delete(config.api.delete, { params });
+      
+  //     if (response && (response.status === 200 || response.status === 204)) {
+  //       toast.success('Initiative Category deleted successfully.');
+  //       setShowDeleteModal(false);
+  //       setItemToDelete(null);
+  //       // ✅ Fix: Pass current filters including topActive filter when refreshing
+  //       await loadInitiativeCategory(currentPage, { ...searchFilters, topActive: activeFilter });
+  //     } else {
+  //       toast.error('Failed to delete record');
+  //     }
+  //   } catch (error) {
+  //     console.error("Error deleting record:", error);
+  //     toast.error('Error deleting record');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+  const confirmDelete = async () => {
+    if (!itemToDelete) return;
+    setLoading(true);
+    const userdata = JSON.parse(sessionStorage.getItem("user"));
+    const userName = userdata?.userName || "Admin";
+  
+    try {
+      const params = {
+        RequestTypeID: itemToDelete.requestTypeID,
+        UserName: userName,
+      };
+  
+      const response = await AxiosInstance1.delete(config.api.delete, { params });
+  
+      if (response?.status === 200 || response?.status === 204) {
+        // ✅ Extract message from API
+        const apiResult =
+          response.data?.data?.Result?.[0]?.result ||
+          response.data?.Result?.[0]?.result ||
+          "";
+  
+        if (apiResult && apiResult.toLowerCase().includes("cannot be deleted")) {
+          toast.error(apiResult); 
+          setShowDeleteModal(false);
+        } else {
+          toast.success("Initiative Category deleted successfully.");
+          setShowDeleteModal(false);
+          setItemToDelete(null);
+          await loadInitiativeCategory(currentPage, { ...searchFilters, topActive: activeFilter });
+        }
+      } else {
+        toast.error("Failed to delete record");
+      }
+    } catch (error) {
+      console.error("Error deleting record:", error);
+      toast.error(
+        error.response?.data?.data?.Result?.[0]?.result ||
+        "Error deleting record"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const handleSave = async (formData) => {
+    if (!formData.requestType || formData.requestType.trim() === '') {
+      toast.error('Initiative Category should not be left blank');
+      return;
+    }
+    setLoading(true);
+    const userdata = JSON.parse(sessionStorage.getItem("user"));
+    const userName = userdata?.userName || "Admin";
+    try {
+      let response;
+      if (selectedRow && selectedRow.requestTypeID) {
+        // ✅ EDIT (PUT)
+        const params = {  
+          requestTypeID: selectedRow.requestTypeID,
+          RequestType: formData.requestType,
+          IsActive: !!formData.isActive,
+          UserName: userName,
+        };
+        response = await AxiosInstance1.put(config.api.edit, null, { params });
+      } else {
+        // ✅ ADD (POST)
+        const params = {
+          RequestType: formData.requestType,
+          IsActive: !!formData.isActive,
+          UserName: userName,
+        };
+        response = await AxiosInstance1.post(config.api.add, null, { params });
+      }
+   
+      if (response && (response.status === 200 || response.status === 201)) {
+        // Try to extract message from both possible shapes
+        const apiResult =
+          response.data?.data?.Result?.[0]?.result ||   // ✅ Your actual response
+          response.data?.Result?.[0]?.result ||         // fallback shape
+          response.data?.data?.[0]?.result;             // fallback shape
+      
+        if (apiResult && apiResult.includes("already exists")) {
+          toast.error("Initiative Category already exists");
+          // OR alert("Initiative Category already exists");  // if you want manual alert
+        } else {
+          toast.success(
+            selectedRow
+              ? "Initiative Category Updated Successfully"
+              : "Initiative Category Saved Successfully"
+          );
+          setDrawerOpen(false);
+          setSelectedRow(null);
+          // ✅ Fix: Pass current filters including topActive filter when refreshing
+          await loadInitiativeCategory(currentPage, { ...searchFilters, topActive: activeFilter });
+        }
+      } else {
+        toast.error("Unexpected response from server");
+      }  
+    } catch (error) {
+      console.error("Error saving data:", error);
+      toast.error(`Server Error: ${error.response?.status || ''} - ${error.response?.data?.title || 'Validation error'}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  // useEffect(() => {
+  //   loadInitiativeCategory();
+  //   loadPercentageApprovalOptions();
+  // }, [currentPage]);
+  useEffect(() => {
+    loadInitiativeCategory(currentPage, { ...searchFilters, topActive: activeFilter });
+  }, [currentPage, activeFilter, searchFilters]);
+  useEffect(() => {
+    if (getViewOptions) {
+      loadInitiativeCategory();
+    }
+    // eslint-disable-next-line
+  }, [getViewOptions]);
+
+  return (
+    <div className="p-3">
+      {/* Added by Gauri for Role Access on 01 Sep 2025 */}
+      {!hasAnyPermission ? (
+        <div
+          className="text-center mt-4 py-2"
+          style={{ backgroundColor: "#F1F1F1" }}
+        >
+          You are not authorized to view this page.
+        </div>
+      ) : (
+        <>
+    <div className="container mt-2">
+      {/* Header with filter + add */}
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div className='row'>
+            <div className='col-sm-2 mt-2'>
+              <label className='form-label'>Active</label>
+            </div>
+            <div className='col-sm-8'>
+              <Dropdown
+                placeholder="Select Active"
+                selectedKey={activeFilter}
+                options={[
+                  { key: "", text: "Select Active" },
+                  { key: "true", text: "Yes" },
+                  { key: "false", text: "No" }
+                ]}
+                styles={{ dropdown: { width: 210 } }}
+                onChange={(event, option) => {
+                  setActiveFilter(option.key);
+                  setCurrentPage(1);
+                  // 🔹 Call API with ONLY top filter, without touching searchFilters
+                  loadInitiativeCategory(1, { ...searchFilters, topActive: option.key });
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+          {!hasActiveFilters() ? (
+            <Tooltip title="Search">
+              <img 
+                src={SearchIcon} 
+                alt="Search" 
+                onClick={() => setShowSearchForm(prev => !prev)} 
+                style={{ cursor: 'pointer' }} 
+              />
+            </Tooltip>
+          ) : (
+            <Tooltip title="Applied Filter">
+              <img 
+                src={SearchRedIcon} 
+                alt="Active Search" 
+                onClick={() => setShowSearchForm(prev => !prev)} 
+                style={{ cursor: 'pointer' }} 
+              />
+            </Tooltip>
+          )}
+          {canAdd && (
+            <PrimaryButton onClick={() => { setSelectedRow(null); setDrawerOpen(true); }}>
+              Add
+            </PrimaryButton>
+          )}
+        </div>
+      </Box>
+
+      {/* Advanced Filter Section */}
+      {showSearchForm && (
+        <ConfigSearchAdvanceForm
+          fields={[
+            { name: "requestType", label: "Initiative Category", placeholder: "Enter Initiative Category" },
+            { 
+              name: "isActive", 
+              label: "Active", 
+              type: "dropdown",
+              placeholder: "Select Status",
+              options: [
+                { key: "true", text: "Yes" },
+                { key: "false", text: "No" }
+              ]
+            },
+           
+          ]}
+          searchFilters={searchFilters}
+          onSearch={(filters) => {
+            setSearchFilters(filters);
+            setCurrentPage(1);
+            loadInitiativeCategory(1, filters);
+          }}
+          onClearFilters={() => {
+            setSearchFilters({});
+            setCurrentPage(1);
+            // Preserve the top filter when clearing search filters
+            loadInitiativeCategory(1, { topActive: activeFilter });
+          }}
+          onClose={() => setShowSearchForm(false)}
+        />
+      )}
+
+      {/* Table */}
+      {getViewOptions && (
+        <ConfigCrudTable columns={config.tableColumns} data={data} />
+      )}
+
+      {/* Drawer Form */}
+      <DrawerForm
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        title={
+          <Box sx={{ position: "relative", background: "#E7EDF0", p: 1 }}>
+            <Typography variant="h6" sx={{ fontSize: 16 }}>
+              Initiative Category Details
+            </Typography>
+            <Tooltip title="Close">
+              <IconButton onClick={() => setDrawerOpen(false)} sx={{ position: "absolute", top: 8, right: 8 }}>
+                <CloseIcon />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        }
+        detailsContent={
+          <div style={{ padding: '20px' }}>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              const formData = {
+                requestType: e.target.requestType.value,
+                isActive: e.target.isActive.checked,
+                requestTypeID: selectedRow?.requestTypeID
+              };
+              handleSave(formData);
+            }}>
+              {/* Save Button */}
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              {((!selectedRow && canAdd) || (selectedRow && canEdit)) && (
+                <PrimaryButton type="submit" disabled={loading} style={{ padding: "8px 24px" }}>
+                  Save
+                </PrimaryButton>
+                )}
+              </div>
+              <div className="col-sm-12 text-end form-group">
+                <label className="form-label IM_label">
+                  (<span style={{ color: "red" }}>*</span> Mandatory)
+                </label>
+              </div>
+              {/* Top Row */}
+              <div style={{ display: 'flex', gap: '20px', marginBottom: '30px' }}>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', marginBottom: '8px', color: '#333', fontSize: '14px', fontWeight: '500' }}>
+                    Initiative Category <span style={{ color: 'red' }}>*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="requestType"
+                    defaultValue={selectedRow?.requestType || ''}
+                    placeholder="Enter Initiative Category"
+                    maxLength={50}
+                    onInput={(e) => {
+                      if (e.target.value.length > 50) {
+                        e.target.value = e.target.value.slice(0, 50);
+                      }
+                    }}
+                    style={{ width: '100%', border: '1px solid #ddd', borderRadius: '4px', fontSize: '14px', boxSizing: 'border-box' }}
+                  />
+                </div>
+                    {/* Top */}
+                <div style={{ flex: 1 , marginTop: '25px'}}>
+                <label style={{ color: '#333', fontSize: '14px', fontWeight: '500' }}>Active</label>
+                <input type="checkbox" name="isActive" defaultChecked={selectedRow ? selectedRow.isActive : true} style={{ marginLeft: '8px' }} />
+                
+              </div>
+        
+              </div>
+            </form>
+          </div>
+        }
+        historyContent={
+          selectedRow ? (
+            <InitiativeMaster_History
+              auditType="InitiativeCategory"
+              refId={selectedRow?.requestTypeID}
+            />
+          ) : null
+        }
+      />
+
+      {/* Pagination */}
+      <Box sx={{ display: "flex", justifyContent: "center", marginTop: "20px" }}>
+        <IconButton onClick={handlePreviousPage} disabled={currentPage === 1}>
+          <ArrowBackIcon />
+        </IconButton>
+        <Typography sx={{ margin: "0 10px", alignSelf: "center" }}>
+          Page {currentPage}
+        </Typography>
+        <IconButton onClick={handleNextPage} disabled={currentPage >= pagination.totalPages}>
+          <ArrowForwardIcon />
+        </IconButton>
+      </Box>
+
+             {/* Delete Confirmation Dialog start here */}
+             <Dialog
+            hidden={!showDeleteModal}
+            onDismiss={() => setShowDeleteModal(false)}
+            dialogContentProps={{
+              type: DialogType.normal,
+              title: "Confirm Delete",
+              subText: "Are you sure you want to delete this record?",
+            }}
+          >
+            <DialogFooter>
+              <PrimaryButton text="Yes" onClick={confirmDelete} />
+              <PrimaryButton onClick={() => setShowDeleteModal(false)} text="No" />
+            </DialogFooter>
+          </Dialog>
+        {/* DeleteConfirmation Dialog End here */}
+    </div>
+    </>
+      )}
+    </div>
+  );
+};
+
+export default InitiativeCategory;
